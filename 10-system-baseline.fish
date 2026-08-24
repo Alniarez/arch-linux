@@ -25,9 +25,3 @@ if test -n "$fish_path" -a "$fish_path" != "$SHELL"
 end
 
 echo
-read -P "Remap Caps Lock to Control system-wide? (y/N): " answer
-
-if string match -qi y $answer
-    echo "Setting Caps Lock -> Control (ctrl:nocaps)"
-    sudo localectl set-x11-keymap us pc105 "" ctrl:nocaps
-end
