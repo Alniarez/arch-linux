@@ -41,3 +41,17 @@ function enable_service
         sudo systemctl enable --now $svc
     end
 end
+
+function disable_service
+    if test (count $argv) -eq 0
+        echo "disable_service: no services specified"
+        return 1
+    end
+
+    for svc in $argv
+        if not systemctl is-enabled $svc >/dev/null 2>&1
+            continue
+        end
+        sudo systemctl disable $svc
+    end
+end
